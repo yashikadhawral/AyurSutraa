@@ -1,6 +1,7 @@
 import express from "express";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import { signupUser, loginUser } from "../controllers/authController.js";
 
 const router = express.Router();
 
@@ -10,6 +11,12 @@ const generateToken = (id) => {
     expiresIn: "30d",
   });
 };
+
+// @route POST /api/auth/signup
+router.post("/signup", signupUser);
+
+// @route POST /api/auth/login
+router.post("/login", loginUser);
 
 // @desc    Register new user
 // @route   POST /api/auth/register
